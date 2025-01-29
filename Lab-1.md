@@ -2,6 +2,13 @@
 To review basic python functions and commands to reinforce understanding.
 
 # Overview
+Topics covered in this lab:
+* Formatted Printing
+* Lists
+* Loops
+* Conditionals
+* Functions
+* Plots
 Some examples below:
 ## Formatted printing
 ```python
