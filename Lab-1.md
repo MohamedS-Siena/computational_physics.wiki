@@ -85,6 +85,7 @@ plt.subplot(3,1,3)
 plt.plot(t,y)
 ```
 Resultant plot:
+
 ![image](https://github.com/user-attachments/assets/334169ef-6336-435a-a000-9e3566e0b75f)
 
 
