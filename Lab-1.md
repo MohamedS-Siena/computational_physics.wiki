@@ -18,3 +18,73 @@ Printing a specific value within the list:
 # Print the second entry in the list fib.
 print({fib[1]})
 ```
+## Loops
+While loop:
+```
+# Use a while loop to print out the even numbers from 0-10 (inclusive)
+x = -2
+while x<10:
+  x = x+2
+  print(x)
+```
+For loop:
+```
+# Use a for loop with the range function to print out the even numbers from 0-10 (inclusive)
+y = [0,1,2,3,4,5,6,7,8,9,10]
+for y in y:
+  if y % 2 == 0:
+    print(y)
+```
+## Conditionals
+If-Else statements:
+```
+# Test whether or not 18/2 is the same as 36.0/4.0
+x = 18/2
+y = 36.0/4.0
+if x == y:
+  print("same")
+else:
+  print("not same")
+```
+## Functions 
+Defining and calling functions:
+```
+# Your code here
+def feet2miles(x):
+  x = x/5280
+  return x
+
+
+# This part is for testing the above.
+
+m = feet2miles(5280)
+print(m) # Should be 1
+
+m = feet2miles(1)
+print(m)
+
+m = feet2miles(1000)
+print(m)
+```
+## Plotting
+Making plots for kinematic problems:
+```
+# Your code
+t = np.linspace(0,10)
+g = -9.81
+v = 15-9.81*t
+y = 50+v*t+1/2*g*t**2
+plt.figure()
+plt.subplot(3,1,1)
+plt.axhline(g)
+
+plt.subplot(3,1,2)
+plt.plot(t,v)
+
+plt.subplot(3,1,3)
+plt.plot(t,y)
+```
+Resultant plot:
+![image](https://github.com/user-attachments/assets/334169ef-6336-435a-a000-9e3566e0b75f)
+
+
