@@ -9,6 +9,7 @@ Topics covered in this lab:
 * Conditionals
 * Functions
 * Plots
+
 Some examples below:
 ## Formatted printing
 ```python
