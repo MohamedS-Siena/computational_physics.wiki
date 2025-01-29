@@ -9,7 +9,7 @@ Some examples below:
 print(f"pi is approximately equal to: {pi:.5f}")
 ```
 ## Lists
-Creating list:
+Creating a list:
 ```
 fib = [1,2,3,5,8,13,21,34,55,84]
 ```
