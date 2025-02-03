@@ -14,8 +14,16 @@ Topics covered in this lab:
 Some examples are provided below:
 
 ## Reading in data and plotting it
+To download dataset:
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
 ```
+Reading data from dataset and assigning columns of data to a variable:
+```python
+star_data = np.loadtxt('stars.txt')
+# set the first column equal to temp in Kelvin
+temp = star_data[:,0]
 
-
+# set the second column equal to magnitude
+mag = star_data[:,1]
+```
