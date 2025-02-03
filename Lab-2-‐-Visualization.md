@@ -41,6 +41,8 @@ plt.scatter(temp,mag,c=temp)
 plt.xlabel("temperature (K)")
 plt.ylabel("magnitude")
 ```
+Returns the following plot:
+
 
 ## Polar plot
 ```python
