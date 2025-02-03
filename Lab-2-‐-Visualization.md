@@ -18,6 +18,11 @@ To download dataset:
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
 ```
+Prints the contents of the download:
+```python
+# check out the contents of your current directory using
+!ls
+```
 Reading data from dataset and assigning columns of data to a variable:
 ```python
 star_data = np.loadtxt('stars.txt')
