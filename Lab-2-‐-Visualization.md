@@ -42,6 +42,7 @@ plt.xlabel("temperature (K)")
 plt.ylabel("magnitude")
 ```
 Returns the following plot:
+
 ![image](https://github.com/user-attachments/assets/5824ec72-3012-4f07-9a95-21b753092787)
 
 ## Polar plot
@@ -63,6 +64,7 @@ ax.set_title("A line plot on a polar axis", va='bottom')
 plt.show()
 ```
 Returns the following plot:
+
 ![image](https://github.com/user-attachments/assets/e1d787bf-5823-44ed-b449-9d3018d2bc9a)
 
 ## Displaying an image
@@ -79,6 +81,7 @@ myimage = image.imread("USTA headshot.jpg")
 plt.imshow(myimage)
 ```
 Returns the following image:
+
 ![image](https://github.com/user-attachments/assets/2e9c29b4-2564-4b5a-9878-130b60847408)
 
 ## Fitting a straight line to data
@@ -100,6 +103,7 @@ print("h =",c[0])
 print("phi = ",c[1])
 ```
 Returns the following plot:
+
 ![image](https://github.com/user-attachments/assets/dd5f0b88-1803-4691-b1db-d8b55e229796)
 
 ## Histogram of data
@@ -128,6 +132,7 @@ plt.axvline(np.mean(gauss_values)-np.std(gauss_values),c="green",ls="--")
 # they stay about the same
 ```
 Returns the following plot:
+
 ![image](https://github.com/user-attachments/assets/2f15538f-a422-4de9-9c73-9b23987b4412)
 
 ## Multi-panel plot
@@ -146,6 +151,7 @@ plt.plot(theta,np.cos(theta))
 plt.plot(theta,np.tan(theta))
 ```
 Returns the following plot:
+
 ![image](https://github.com/user-attachments/assets/ab7cf219-9c7a-4679-be8d-5c36572bd448)
 
 ## 3D plot
@@ -164,4 +170,5 @@ plt.plot(x,y,time)
 plt.title("Earth's position relative to the universe")
 ```
 Returns the following plot:
+
 ![image](https://github.com/user-attachments/assets/75d67ff9-9609-4b90-a882-3b062ba8c22e)
