@@ -53,6 +53,27 @@ def calculate(t,n_nuclei,dt,tau):
   return t,n_nuclei
 ```
 ## Running the functions 
+Singular:
+```python
+############################################################
+# This is your main program that will call the functions.
+############################################################
+
+
+
+# define initial values
+N0 = 100
+tau = 1
+tmax = 5
+dt = 0.05
+
+# call initialize function
+t, n_nuclei = initialize(N0,tau,tmax,dt)
+
+# call your calculate function
+t,n_nuclei = calculate(t,n_nuclei,dt,tau)
+```
+Multiple:
 ```python
 ##########################################################
 ## code to get number of nuclei and time for dt = 0.05 s
@@ -84,6 +105,22 @@ t, n_nuclei = initialize(N0,tau,tmax,dt)
 t3,n_nuclei3 = calculate(t,n_nuclei,dt,tau)
 ```
 ## Plotting the values
+Singular:
+```python
+# plot the number of nuclei versus time using black squares
+plt.figure()
+plt.plot(t,n_nuclei,"ks")
+
+# plot the analytic solution using a solid black line
+plt.plot(t,N0*np.exp(-t/tau),"k-")
+
+print("The data is a one-to-one match.")
+```
+This results in the following plot:
+
+![image](https://github.com/user-attachments/assets/599bb53f-bb0d-4bf6-b2f5-8abbeee2a43a)
+
+Multiple:
 ```python
 # code to plot the 3 different results
 plt.figure()
