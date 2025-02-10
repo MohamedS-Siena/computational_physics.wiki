@@ -102,4 +102,5 @@ plt.ylabel("Number of nuclei")
 plt.title("Half-life decay")
 ```
 This results in the following plot:
+
 ![image](https://github.com/user-attachments/assets/b3f0ff26-d63a-4c42-b4be-fc4d3eede579)
