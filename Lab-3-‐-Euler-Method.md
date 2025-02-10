@@ -9,7 +9,7 @@ In order to visualize radioactive decay, we utilized the Euler method and create
 * Plotting the values
 
 ## Background
-An ordinary differential equation is a differential equation dependent on a singular independent variable, like f(x). A Taylor Series Expansion expands the results of a function as an infinite series which can be used to determine the first few values. The Euler Method approximates the results of a Taylor Expansion, usually the first derivative. In this lab we used the Euler method to approximate the radioactive decay of Uranium over time.
+An ordinary differential equation is a differential equation dependent on a singular independent variable, like $f(x)$. A Taylor Series Expansion expands the results of a function as an infinite series which can be used to determine the first few values. The Euler Method approximates the results of a Taylor Expansion, usually the first derivative. In this lab we used the Euler method to approximate the radioactive decay of Uranium over time.
 
 ## Function to create empty time and number arrays
 ```python
