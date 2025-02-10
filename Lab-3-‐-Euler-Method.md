@@ -53,7 +53,7 @@ def calculate(t,n_nuclei,dt,tau):
   return t,n_nuclei
 ```
 ## Running the functions 
-Singular:
+### Singular:
 ```python
 ############################################################
 # This is your main program that will call the functions.
@@ -73,7 +73,7 @@ t, n_nuclei = initialize(N0,tau,tmax,dt)
 # call your calculate function
 t,n_nuclei = calculate(t,n_nuclei,dt,tau)
 ```
-Multiple:
+### Multiple:
 ```python
 ##########################################################
 ## code to get number of nuclei and time for dt = 0.05 s
@@ -105,7 +105,7 @@ t, n_nuclei = initialize(N0,tau,tmax,dt)
 t3,n_nuclei3 = calculate(t,n_nuclei,dt,tau)
 ```
 ## Plotting the values
-Singular:
+### Singular:
 ```python
 # plot the number of nuclei versus time using black squares
 plt.figure()
@@ -120,7 +120,7 @@ This results in the following plot:
 
 ![image](https://github.com/user-attachments/assets/599bb53f-bb0d-4bf6-b2f5-8abbeee2a43a)
 
-Multiple:
+### Multiple:
 ```python
 # code to plot the 3 different results
 plt.figure()
