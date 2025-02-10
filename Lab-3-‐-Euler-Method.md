@@ -31,3 +31,24 @@ def initialize(N0,tau,tmax,dt):
   n_nuclei[0] = N0
   return t,n_nuclei
 ```
+
+## Function to fill array with the Euler method calculation
+```python
+# write your calculate function here
+def calculate(t,n_nuclei,dt,tau):
+  '''
+  input:
+    time array, t
+    array containing the number of surviving nuclei at each time step, n_nuclei
+    dt
+    tau
+  the function will:
+    loop over arrays and calculate: n_nuclei[i] and t[i]
+  return:
+    t, n_nuclei arrays
+  '''
+  for i in range(1,len(t)):
+    n_nuclei[i] = n_nuclei[i-1] - n_nuclei[i-1]/tau * dt
+    t[i] = t[i-1] + dt
+  return t,n_nuclei
+```
