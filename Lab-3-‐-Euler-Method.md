@@ -104,3 +104,5 @@ plt.title("Half-life decay")
 This results in the following plot:
 
 ![image](https://github.com/user-attachments/assets/b3f0ff26-d63a-4c42-b4be-fc4d3eede579)
+
+As we can see by the graph, if the number of time steps is small, accuracy of the function is impacted.
