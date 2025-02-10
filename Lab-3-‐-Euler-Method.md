@@ -52,3 +52,54 @@ def calculate(t,n_nuclei,dt,tau):
     t[i] = t[i-1] + dt
   return t,n_nuclei
 ```
+## Running the functions 
+```python
+##########################################################
+## code to get number of nuclei and time for dt = 0.05 s
+##########################################################
+dt=0.05
+# initialize the arrays
+t, n_nuclei = initialize(N0,tau,tmax,dt)
+# call calculate, and save results to tp05, np05 (time for dt=.05s, number for dt=.05s)
+t1,n_nuclei1 = calculate(t,n_nuclei,dt,tau)
+
+##########################################################
+## code to get number of nuclei and time for dt = 0.2 s
+##########################################################
+dt=0.2
+
+# initialize the arrays
+t, n_nuclei = initialize(N0,tau,tmax,dt)
+# call calculate, and save results to tp2, np2 (time for dt=.2s, number for dt=.2s)
+t2,n_nuclei2 = calculate(t,n_nuclei,dt,tau)
+
+##########################################################
+## code to get number of nuclei and time for dt = 0.5 s
+##########################################################
+
+dt=0.5
+# initialize the arrays
+t, n_nuclei = initialize(N0,tau,tmax,dt)
+# call calculate, and save results to tp5, np5 (time for dt=.5s, number for dt=.5s)
+t3,n_nuclei3 = calculate(t,n_nuclei,dt,tau)
+```
+## Plotting the values
+```python
+# code to plot the 3 different results
+plt.figure()
+plt.plot(t1,n_nuclei1,"o-",label="t1")
+plt.plot(t2,n_nuclei2,"^-",label="t1")
+plt.plot(t3,n_nuclei3,"s-",label="t3")
+
+# code to plot the analytic solution
+plt.plot(t1,N0*np.exp(-t1/tau),label="analytic")
+# include a legend
+plt.legend()
+# label your axes
+plt.xlabel("t (s)")
+plt.ylabel("Number of nuclei")
+# add a title
+plt.title("Half-life decay")
+```
+This results in the following plot:
+![image](https://github.com/user-attachments/assets/b3f0ff26-d63a-4c42-b4be-fc4d3eede579)
