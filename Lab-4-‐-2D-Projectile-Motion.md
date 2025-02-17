@@ -66,3 +66,26 @@ def accel_y(v,vy,m,myB2):
   ay = g-myB2/m*v*vy
   return ay
 ```
+
+## Calculating position and velocity
+To calculate the position and velocity of the cannonball for each time step, we define a function to calculate these values.
+```python
+# write your calculate function to compute the Euler solution for position and velocity
+# NOTE: this function will initialize the x/y position and velocities as empty lists
+def calculate(x0,y0,v0x,v0y,v0,dt):
+  '''calculates x,y,vx,vy using intial conditions'''
+  x = [x0]
+  y = [y0]
+  vx = [v0x]
+  vy = [v0y]
+  i = 1
+  v = [v0]
+  while (y[i-1]>=0):
+    x.append(x[i-1] + vx[i-1]*dt)
+    y.append(y[i-1] + vy[i-1]*dt)
+    vx.append(vx[i-1] + accel_x(v[i-1],vx[i-1],m,myB2)*dt)
+    vy.append(vy[i-1] + accel_y(v[i-1],vy[i-1],m,myB2)*dt)
+    v.append(np.sqrt(vx[i-1]**2+vy[i-1]**2))
+    i=i+1
+  return x,y,vx,vy
+```
