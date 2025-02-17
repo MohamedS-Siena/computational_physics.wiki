@@ -34,7 +34,7 @@ v0y = v0*np.sin(theta0)
 dt = 0.01
 ```
 For air resistance, where B2 is given by:
-$B_2 = \frac{1}{2}C\rho A$
+$$B_2 = \frac{1}{2}C\rho A$$
 ```python
  # calculate B2 here and save it as myB2
 C = 0.5
