@@ -33,7 +33,7 @@ v0y = v0*np.sin(theta0)
 # enter time step dt
 dt = 0.01
 ```
-For air resistance, B2 is given by:
+For air resistance, $B_2$ is given by:
 
 $$B_2 = \frac{1}{2}C\rho A$$
 
@@ -45,3 +45,8 @@ rho = 1.225
 A = np.pi*r**2
 myB2 = 0.5*C*rho*A
 ```
+
+## Calculating acceleration
+In order to calculate acceleration in $x$ and $y$, we define two function to do so. $a_{drag}$ is given by:
+
+$$a_{drag} = -\frac{B_2}{m}v v_{x,y}$$
