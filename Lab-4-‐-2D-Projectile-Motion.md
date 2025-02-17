@@ -47,7 +47,7 @@ myB2 = 0.5*C*rho*A
 ```
 
 ## Calculating acceleration
-In order to calculate acceleration in $x$ and $y$, we define two function to do so. $a_{drag}$ is given by:
+In order to calculate acceleration in $x$ and $y$, we define two functions to do so. $a_{drag}$ is given by:
 
 $$a_{drag,x,y} = -\frac{B_2}{m}v v_{x,y}$$
 
