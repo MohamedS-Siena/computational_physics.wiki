@@ -51,7 +51,7 @@ In order to calculate acceleration in $x$ and $y$, we define two function to do 
 
 $$a_{drag,x,y} = -\frac{B_2}{m}v v_{x,y}$$
 
-$a_{drag,y}$ also includes gravitational acceleration.
+$a_{drag,y}$ also includes gravitational acceleration: $g$.
 ```python
 # write your function to calculate the horizontal acceleration
 def accel_x(v,vx,m,myB2):
