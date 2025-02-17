@@ -33,10 +33,11 @@ v0y = v0*np.sin(theta0)
 # enter time step dt
 dt = 0.01
 ```
-For air resistance, where B2 is given by:
+For air resistance, B2 is given by:
 
 $$B_2 = \frac{1}{2}C\rho A$$
 
+where $C$ is a constant, $\rho$ is the density of air, and $A$ is cross-sectional area.
 ```python
  # calculate B2 here and save it as myB2
 C = 0.5
