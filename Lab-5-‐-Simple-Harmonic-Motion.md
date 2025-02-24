@@ -41,5 +41,6 @@ Resulting in:
 
 ![image](https://github.com/user-attachments/assets/c88bc083-05cb-4665-8681-d1ae3d2a3270)
 
-We can then determine the necessary constants we will use later: A, T, and omega. Amplitude (A) is the height from the initial position (0) to the peak. The period (t) is the length of time between the peaks. And omega is calculated using:
-$$\omega = \frac{2\pi}{T}$$
+We can then determine the necessary constants we will use later: A, T, and omega. Amplitude (A) is the height from the initial position (0) to the peak. The period (t) is the length of time between the peaks. And omega is calculated using: $\omega = \frac{2\pi}{T}$. We estimated these values to be: 0.04, 0.8, and 7.85 respectively. We can then use these values to calculate the position analytically using the formula:
+
+$$x = Acos(\omega t+\phi)$$
