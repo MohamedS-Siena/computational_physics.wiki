@@ -43,4 +43,34 @@ Resulting in:
 
 We can then determine the necessary constants we will use later: A, T, and omega. Amplitude (A) is the height from the initial position (0) to the peak. The period (t) is the length of time between the peaks. And omega is calculated using: $\omega = \frac{2\pi}{T}$. We estimated these values to be: 0.04, 0.8, and 7.85 respectively. We can then use these values to calculate the position analytically using the formula:
 
-$$x = Acos(\omega t+\phi)$$
+$$x = Acos(\omega t-\phi)$$
+
+We make a function to calculate this, then plot the output value.
+```python
+# write a function to calculate the position of the SHO
+# input = A, omega, phi, t
+# return = position
+def pos(A,omega,phi,t):
+  '''
+  calculates position (x)
+  '''
+  x = A*np.cos(omega*t-phi)
+  return x
+```
+```python
+# enter your code to plot your data and analytic solution
+# be sure to use your function
+phi = 0
+pos = pos(A,omega,phi,t)
+plt.figure()
+plt.plot(t,pos,"bo",label="Analytic")
+plt.plot(t,x,"ko",label="Data")
+plt.xlabel("t (s)")
+plt.ylabel("x (m)")
+plt.legend()
+```
+Resulting plot:
+
+![image](https://github.com/user-attachments/assets/79c834fa-562e-4885-9cd9-bbac5f82a29e)
+
+As we can see, the analytic solution is more precise than the data.
