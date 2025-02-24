@@ -7,3 +7,39 @@ In order to visualize the motion of a mass-spring system, we attempt to utilize 
 * Model Motion with Euler Method
 * Model Motion with the Euler-Cromer Method
 * Dampening of System
+
+## Visualize Data
+We import data of a mass-spring system and use it to determine realistic constants we will use later. First we import the data:
+```python
+!pip install wget
+import wget
+
+!wget https://raw.githubusercontent.com/rfinn/computational_physics/refs/heads/main/data/shm_mass_spring_good.csv
+
+# use astropy to read in your data file
+from astropy.io import ascii
+data = ascii.read("shm_mass_spring_good.csv",delimiter=',')
+
+# print data so you can see the column names
+print(data)
+
+# save the time and position data
+t = data["Time(s)"]
+x = data["Position(m)"]
+v = data["Velocity(m/s)"]
+# subtract the mean of the position from the position
+x = x - np.mean(x)
+```
+Then we can plot this data:
+```python
+# code to plot your position vs time data here
+plt.plot(t,x,"bo")
+plt.xlabel("t (s)")
+plt.ylabel("x (m)")
+```
+Resulting in:
+
+![image](https://github.com/user-attachments/assets/c88bc083-05cb-4665-8681-d1ae3d2a3270)
+
+We can then determine the necessary constants we will use later: A, T, and omega. Amplitude (A) is the height from the initial position (0) to the peak. The period (t) is the length of time between the peaks. And omega is calculated using:
+$$\omega = \frac{2\pi}{T}$$
