@@ -367,3 +367,6 @@ Resulting plot:
 ![image](https://github.com/user-attachments/assets/f1b24747-344c-46ac-9fde-ee0a25bc6924)
 
 By varying the dampening constant, $b$, we observe that our revision is correct (higher constant equals more dampening of the system).
+
+## Chaotic Motion
+
