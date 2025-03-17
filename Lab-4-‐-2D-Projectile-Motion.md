@@ -125,6 +125,10 @@ plt.legend()
 ```
 Resultant plot:
 
-![image](https://github.com/user-attachments/assets/67a14beb-1f46-4bbb-a4f6-87be4168714f)
+![image](https://github.com/user-attachments/assets/0a5f781c-286f-4775-83f1-02bb0f0fd54f)
+
+Without air resistance (set myB2=0 and use above code):
+
+![image](https://github.com/user-attachments/assets/b604d072-d641-417c-8930-dffe943aef17)
 
 Note that with air resistance, lower launch angle results in greater range. This is unlike without air resistance, where 45 degrees obtains the furthest range.
