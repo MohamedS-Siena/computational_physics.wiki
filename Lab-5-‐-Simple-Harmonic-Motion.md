@@ -489,4 +489,121 @@ For a pendulum system we calculate a new acceleration:
 
 $$a_(\theta)=-\omega^2sin(\theta)-qv_(\theta)+F_Dsin(\omega_Dt)$$
 
-where $\omega**2=\frac{g}{l}$
+where $\omega^2=\frac{g}{l}$. Once again we change our acceleration and calculate functions:
+```python
+# your accelerationP function here
+def accelerationP(t,v, x, omega,q=0, fd=0, omegad=0):
+  """
+  description:
+  acceleration of the pendulum based on displacement with optional dampening, initial velocity, and driving force
+  parameters:
+  angular frequency (omega), angle (theta), dampening parameter (q), driving force (fd), and driving angular frequency (omegad)
+  return:
+  acceleration (a)
+
+  """
+  # your code here
+  a = -omega**2*np.sin(x)-q*v+fd*np.sin(omegad*t)
+  return a
+
+# write your calculate function here
+def calculateP(t,x,v,omega, dt, q=0, fd=0, omegad=0):
+  """
+  description:
+
+  parameters:
+
+  return:
+  """
+
+  for i in range(1,len(t)):
+    t[i] = t[i-1] + dt
+    v[i] = v[i-1] + accelerationP(t[i-1],v[i-1], x[i-1],omega, q=myq, fd=FD, omegad=OmegaD) * dt
+    x[i] = x[i-1] + v[i] * dt
+    #if i == 1:
+    #  print(i, x[i])
+    if (x[i] > np.pi):
+      x[i] = x[i] - 2*np.pi
+    if (x[i] < -np.pi):
+      x[i] = x[i] + 2*np.pi
+    #if i == 1:
+    #  print(i, x[i])
+  return t, x, v
+```
+Then we create our plot:
+```python
+# your main code here
+
+# parameters from above
+# initial conditions for the pendulum
+theta0 = np.pi/6
+omega0 = 0
+
+# parameters of the pendulum
+g = 9.8
+l = 9.8
+omega = np.sqrt(g/l)
+
+
+# calculate period T from omega
+T = 2*np.pi/omega
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 10x the period
+tmax = 10*T
+
+# we will use a damping constant of 0.5 and explore the impact of
+# different driving forces
+myq = 0.5
+
+# we set the frequency of the driving force to 2/3 of the natural frequency
+OmegaD = 2/3*omega
+
+###   PLOTTING
+# make a figure with figsize=(10,4)
+plt.figure(figsize=(10,4))
+# adjust spacing between plots
+plt.subplots_adjust(wspace=.3)
+
+
+# calculate the result for the following damping forces
+FDlist = [0, 0.5, 1.2]
+
+# loop over values of FD
+for FD in FDlist:
+  # call initialize
+  t,x,v = initialize(theta0,omega0,tmax,dt)
+  # call calculateP
+  t,x,v = calculateP(t,x,v,omega,dt,q=myq,fd=FD,omegad=OmegaD)
+
+  # plot position versus time in plt.subplot(1,2,1)
+  plt.subplot(1,2,1)
+  plt.plot(t,x,label=f"q = {myq} FD={FD}")
+  # plot velocity vs time in plt.subplot(1,2,2)
+  plt.subplot(1,2,2)
+  plt.plot(x,v,label=f"q = {myq} FD={FD}")
+# overplot your analytic solution
+plt.subplot(1,2,1)
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+
+# label axes for subplot(1,2,1) using 16 point font
+plt.xlabel("time (s)",fontsize=16)
+plt.ylabel("position (m)",fontsize=16)
+# add a title and legend for suplot(1,2,1)
+plt.title("dampening and driving force of pendulum")
+plt.legend()
+plt.subplot(1,2,2)
+# label axes for subplot(1,2,2) using 16 point font
+plt.xlabel("position (m)",fontsize=16)
+plt.ylabel("velocity (m/s)",fontsize=16)
+# add a title (Phase Space Diagram) and legend for suplot(1,2,2)
+plt.title("phase diagram")
+plt.legend()
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/a3df58d7-6a5f-49c2-965f-680cea5cc412)
+
