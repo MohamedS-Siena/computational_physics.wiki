@@ -369,4 +369,6 @@ Resulting plot:
 By varying the dampening constant, $b$, we observe that our revision is correct (higher constant equals more dampening of the system).
 
 ## Chaotic Motion
+We can add a dampening force and driving force to the system simultaneously to observe the resultant motion. Total acceleration for the mass-spring system thus becomes:
 
+$$a_x=-\frac{k}{m}x-qv_x+F_Dsin(\Omega_Dt)$$
