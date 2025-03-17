@@ -369,6 +369,124 @@ Resulting plot:
 By varying the dampening constant, $b$, we observe that our revision is correct (higher constant equals more dampening of the system).
 
 ## Chaotic Motion
+### Mass-Spring
 We can add a dampening force and driving force to the system simultaneously to observe the resultant motion. Total acceleration for the mass-spring system thus becomes:
 
 $$a_x=-\frac{k}{m}x-qv_x+F_Dsin(\Omega_Dt)$$
+
+Then we edit our acceleration and calculate functions to reflect the new acceleration:
+```python
+# acceleration function here
+# write the multi-line comment at the beginning
+def acceleration_fd(t,omega, x, q=0, vx=0, fd=0, omegad=0):
+  """
+  description:
+  acceleration of the spring based on displacement with optional dampening, initial velocity, and driving force
+  parameters:
+  angular frequency (omega), displacement (x), dampening parameter (q), velocity (vx), driving force (fd), and driving angular frequency (omegad)
+  return:
+  acceleration (a)
+
+  """
+  # your code here
+  a = -omega**2*x-q*vx+fd*np.sin(omegad*t)
+  return a
+
+def euler_cromer_calculate_fd(t,x,vx,dt,omega,q=0,fd=0,omegad=0):
+  """
+  description:
+  fill empty arrays (t,x,v) with revised values
+  parameters:
+  time (t), position (x), velocity (v), dt, angular frequency (omega), dampening parameter (q), driving force (fd), and driving angular frequency (omegad)
+  return:
+  time (t), position (x), velocity (v)
+  """
+  for i in range(1,len(t)):
+    t[i] = t[i-1]+dt
+    v[i] = v[i-1]+acceleration_fd(t[i-1],omega,x[i-1],q=myq,vx=v[i-1],fd=FD,omegad=OmegaD)*dt
+    x[i] = x[i-1]+v[i]*dt
+  return t,x,v
+```
+Now we can use these functions and generate the position vs time graph and phase diagram:
+```python
+# enter the parameters listed above
+# set the amplitude, mass and spring constant
+A = .05
+m = 1
+k = 1
+# set the initial conditions to easy values
+x0 = A
+vx0 = 0
+phi = 0
+
+# calculate omega from k and m
+omega = np.sqrt(k/m)
+# calculate the period from omega
+T = 2*np.pi/omega
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 15x the period
+tmax = 15*T
+
+# add a figure with a figsize = (10,4)
+plt.figure(figsize=(10,4))
+# adjust the spacing between plots
+plt.subplots_adjust(wspace=.3)
+
+# use q = 0.5 while we vary the values of FD
+myq = 0.5
+
+# set the frequency of the damping force, OmegaD, to 1/3 of the
+# natural frequency omega
+OmegaD = 1/3*omega
+
+# create a list of values to loop over
+FDlist = [0, 0.5, 1.2]
+for FD in FDlist:
+  # call initialize and save returned arrays as t, x, and v
+  t,x,v = initialize(x0,vx0,tmax,dt)
+
+  # call calculate
+  t,x,v = euler_cromer_calculate_fd(t,x,v,dt,omega,q=myq,fd=FD,omegad=OmegaD)
+
+  plt.subplot(1,2, 1)
+  # plot position versus time, label each plot with value of q and FD
+  plt.plot(t,x,label=f"q={myq}, fd={FD}")
+
+  plt.subplot(1,2,2)
+  # plot velocity vs position to create a phase-space diagram
+  # label each plot with value of q and FD
+  plt.plot(x,v,label=f"q={myq}, fd={FD}")
+
+
+# overplot your analytic solution from Part 1
+plt.subplot(1,2,1)
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+plt.plot(t_analytic,xeqn,ls='--',lw=1,label='Analytic Solution')
+
+# add legend, labels and title for the left plot
+plt.legend()
+plt.xlabel("time (s)")
+plt.ylabel("position (m)")
+plt.title("dampening and driving force of mass-spring")
+
+plt.subplot(1,2,2)
+# add legend, labels and title for the right plot
+plt.legend()
+plt.xlabel("postion (m)")
+plt.ylabel("velocity (m/s)")
+plt.title("phase diagram")
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/80f171f4-23b6-48a0-ad36-e377371c1247)
+
+### Pendulum
+For a pendulum system we calculate a new acceleration:
+
+$$a_(\theta)=-\omega^2sin(\theta)-qv_(\theta)+F_Dsin(\omega_Dt)$$
+
+where $\omega**2=\frac{g}{l}$
