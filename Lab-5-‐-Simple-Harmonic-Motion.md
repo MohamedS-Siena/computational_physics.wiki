@@ -484,6 +484,7 @@ Resultant plot:
 
 ![image](https://github.com/user-attachments/assets/80f171f4-23b6-48a0-ad36-e377371c1247)
 
+The position vs time graph does not indicate chaotic motion, but it is shown in the phase diagram.
 ### Pendulum
 For a pendulum system we calculate a new acceleration:
 
@@ -607,3 +608,4 @@ Resultant plot:
 
 ![image](https://github.com/user-attachments/assets/a3df58d7-6a5f-49c2-965f-680cea5cc412)
 
+Chaotic motion is observed in both the position vs time plot and the phase diagram.
