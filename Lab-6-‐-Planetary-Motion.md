@@ -215,3 +215,126 @@ main(x0,y0,v0x,v0y,tmax,dt,cromer=True)
 ![image](https://github.com/user-attachments/assets/211818b5-d343-4aa9-86c2-59bf1a87b385)
 
 ## Three-body system
+Some adjustments are necessary to our code to allow for a three-body system. The system used for this model will be with the Earth, the Sun, and Jupiter.
+Starting with the initialize function, we need to allow for two sets of arrays:
+```python
+def initialize(x0,y0,v0x,v0y,tmax,dt):
+  '''
+  takes initial position (x,y) and velocity (vx,vy) values, max time, time steps
+  sets up empty arrays for position and velocity with initial values
+  returns empty arrays
+  '''
+  tarr=[0,0]
+  xarr=[0,0]
+  yarr=[0,0]
+  vxarr=[0,0]
+  vyarr=[0,0]
+  for i in range(0,2):
+    nsteps = int(tmax/dt)
+    tarr[i]=np.zeros(nsteps)
+    xarr[i]=np.zeros(nsteps)
+    yarr[i]=np.zeros(nsteps)
+    vxarr[i]=np.zeros(nsteps)
+    vyarr[i]=np.zeros(nsteps)
+    xarr[i][0] = x0[i]
+    yarr[i][0] = y0[i]
+    vxarr[i][0] = v0x[i]
+    vyarr[i][0] = v0y[i]
+  return tarr,xarr,yarr,vxarr,vyarr
+```
+Our distance function can stay the same. Next we can make two seperate calculate functions, one for Earth and one for Jupiter:
+```python
+def calculate_e(tarr,xarr,yarr,vxarr,vyarr,dt,cromer=True):
+  '''
+  takes in empty arrays from initialize function, dt, and optional cromer conditional
+  fill arrays with values using euler cromer or euler method
+  returns filled arrays (t,x,y,vx,vy)
+  '''
+  for i in range(1,len(tarr[0])):
+    r_e=distance(xarr[0][i-1],yarr[0][i-1])
+    r_ej=distance(xarr[0][i-1]-xarr[1][i-1],yarr[0][i-1]-yarr[1][i-1])
+    tarr[0][i] = tarr[0][i-1]+dt
+    vxarr[0][i] = vxarr[0][i-1]-4*np.pi**2*xarr[0][i-1]/r_e**3*dt-4*np.pi**2*((1.9*10**27)/(2*10**30))/r_ej**3*dt
+    vyarr[0][i] = vyarr[0][i-1]-4*np.pi**2*yarr[0][i-1]/r_e**3*dt
+    if cromer==True:
+      xarr[0][i] = xarr[0][i-1]+vxarr[0][i]*dt
+      yarr[0][i] = yarr[0][i-1]+vyarr[0][i]*dt
+    else:
+      xarr[0][i] = xarr[0][i-1]+vxarr[0][i-1]*dt
+      yarr[0][i] = yarr[0][i-1]+vyarr[0][i-1]*dt
+  return tarr[0],xarr[0],yarr[0],vxarr[0],vyarr[0]
+```
+```python
+def calculate_j(tarr,xarr,yarr,vxarr,vyarr,dt,cromer=True):
+  '''
+  takes in empty arrays from initialize function, dt, and optional cromer conditional
+  fill arrays with values using euler cromer or euler method
+  returns filled arrays (t,x,y,vx,vy)
+  '''
+  for i in range(1,len(tarr[0])):
+    r_j=distance(xarr[1][i-1],yarr[1][i-1])
+    r_ej=distance(xarr[0][i-1]-xarr[1][i-1],yarr[0][i-1]-yarr[1][i-1])
+    tarr[1][i] = tarr[1][i-1]+dt
+    vxarr[1][i] = vxarr[1][i-1]-4*np.pi**2*xarr[1][i-1]/r_j**3*dt-4*np.pi**2*((6*10**24)/(2*10**30))/r_ej**3*dt
+    vyarr[1][i] = vyarr[1][i-1]-4*np.pi**2*yarr[1][i-1]/r_j**3*dt
+    if cromer==True:
+      xarr[1][i] = xarr[1][i-1]+vxarr[1][i]*dt
+      yarr[1][i] = yarr[1][i-1]+vyarr[1][i]*dt
+    else:
+      xarr[1][i] = xarr[1][i-1]+vxarr[1][i-1]*dt
+      yarr[1][i] = yarr[1][i-1]+vyarr[1][i-1]*dt
+  return tarr[1],xarr[1],yarr[1],vxarr[1],vyarr[1]
+```
+A new plots function to generate both:
+```python
+def make_plots(tarr,xarr,yarr,vxarr,vyarr):
+  '''
+  makes the plots:
+    y vs x
+    x vs t, y vs t, r vs t
+    vx vs t, vy vs t, v vs t
+  '''
+  plt.figure()
+  plt.scatter(xarr[0],yarr[0],c=tarr[0],s=10)
+  plt.scatter(xarr[1],yarr[1],c=tarr[1],s=10)
+  plt.plot(0,0,"ro")
+  plt.colorbar(label="Time (yr)")
+  plt.axis('equal')
+  plt.xlabel("x (AU)")
+  plt.ylabel("y (AU)")
+```
+Lastly our revised main function:
+```python
+def main(x0,y0,v0x,v0y,tmax,dt,cromer=True):
+  tarr,xarr,yarr,vxarr,vyarr=initialize(x0,y0,v0x,v0y,tmax,dt)
+  tarr[0],xarr[0],yarr[0],vxarr[0],vyarr[0]=calculate_e(tarr,xarr,yarr,vxarr,vyarr,dt,cromer=cromer)
+  tarr[1],xarr[1],yarr[1],vxarr[1],vyarr[1]=calculate_j(tarr,xarr,yarr,vxarr,vyarr,dt,cromer=cromer)
+  make_plots(tarr,xarr,yarr,vxarr,vyarr)
+```
+Now we can set initial values and run:
+```python
+x0 = [1,5.2] # initial x position in AU
+y0 = [0,0] # initial y position in AU
+v0x = [0,0] # initial x velocity in AU/yr
+v = 2*np.pi*5.2/12
+v0y = [2*np.pi,v] # initial y velocity in AU/yr
+tmax = 12# time in years
+dt = 0.01# time step in years
+
+
+# call main
+main(x0,y0,v0x,v0y,tmax,dt,cromer=True)
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/e476a830-7da2-46e4-b83e-58f0c8345a38)
+
+Now what happens if we multiply Jupiter's mass by 10. This is done by simply editing the mass of Jupiter in 'calculate_e', rerunning in a new cell, then running the main function again. It produces this plot:
+
+![image](https://github.com/user-attachments/assets/1f1b6409-13bc-4f41-9615-c534c52318dc)
+
+What about 100 times Jupiter mass?
+
+![image](https://github.com/user-attachments/assets/0309f468-246c-441c-b4a7-f8b15637a071)
+
+We can see that for both scenarios Earth's orbit is impacted, especially one Jupiter's mass is about equal to the Sun.
