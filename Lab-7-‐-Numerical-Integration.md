@@ -49,4 +49,4 @@ This returns the value: 6.27644. This can be compared to the actual value: $2\pi
 ## Gaussian Distribution
 The Gaussian function is given by: 
 
-$$f(x) = \frac{1}{\sqrt{2\pi}\sigma}e^{\frac{1}{2}(\frac{x-\barx}{\sigma})^2}$$
+$$f(x) = \frac{1}{\sqrt{2\pi}\sigma}e^{\frac{1}{2}(\frac{x-\bar{x}}{\sigma})^2}$$
