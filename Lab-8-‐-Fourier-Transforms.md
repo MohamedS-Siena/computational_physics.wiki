@@ -8,6 +8,7 @@ The Fourier transform involves taking an input wave function to generate peaks t
 * Sunspots
 * Square wave
 * Musical Instruments
+
 Part 2:
 * Creating a Fourier Transform
 * Inverse Fourier
