@@ -50,7 +50,7 @@ Resultant plots:
 
 ![image](https://github.com/user-attachments/assets/cfdffe19-3782-4b7c-9a09-3a69887f7a09)
 
-##Fourier and Inverse Fourier
+## Fourier and Inverse Fourier
 Using the Fourier transform in the numpy module, we take the Fourier of our wave function and create a plot of the power vs frequency.
 ```python
 # take the FFT of the summed wave by passing sumwave into np.fft.rfft
@@ -100,4 +100,4 @@ Resultant plot:
 
 ![image](https://github.com/user-attachments/assets/fd264ad2-3f5d-4952-aaca-f92949a5f6ca)
 
-##Sunspots
+## Sunspots
