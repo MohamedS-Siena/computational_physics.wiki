@@ -260,6 +260,29 @@ Resultant plots:
 Both of the instruments are playing the same musical note (determined from the peak of the Fourier transforms) although they have different shapes in the graphs.
 
 ## Creating a Fourier Transform
-The Fourier transform equation is given by:
+The discrete Fourier transform equation is given by:
 
-$$\int_{t_1}^{t_2}f(t)e^{-2\pi ift}dt$$
+$$\sum_{t=0}^{N}f(t)e^{-2\pi ift/N}dt$$
+
+We can define a function to calculate for each time step given an array of times.
+```python
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  # you can copy code from the slides
+  from numpy import zeros
+  from cmath import exp,pi
+  N = len(y)
+  c = np.zeros(N//2+1,complex)
+
+  for n in range(N//2+1):
+    for m in range(N):
+      c[n] += y[m]*exp(-2j*pi*m*n/N)
+  return c
+```
