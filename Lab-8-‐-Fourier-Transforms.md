@@ -262,9 +262,9 @@ Both of the instruments are playing the same musical note (determined from the p
 ## Creating a Fourier Transform
 The discrete Fourier transform equation is given by:
 
-$$\sum_{t=0}^{N}f(t)e^{-2\pi ift/N}dt$$
+$$\sum_{t=0}^{N}f(t)e^{-2\pi ift/N}$$
 
-We can define a function to calculate for each time step given an array of times.
+We can define a function to calculate for the result given an array of times.
 ```python
 def dft(y):
   """
@@ -286,3 +286,211 @@ def dft(y):
       c[n] += y[m]*exp(-2j*pi*m*n/N)
   return c
 ```
+Now we create the wave function we want to calculate the Fourier of:
+```python
+# rebuild sum of 3 cosine waves here
+om = np.array([np.pi,2*np.pi,4*np.pi])
+Twave = 2*np.pi/om
+print(Twave)
+amp = [0.5,1,0.75]
+phi = [np.pi/2,np.pi,3*np.pi/2]
+phi = np.zeros(len(om))
+t = np.linspace(0,4,100)
+plt.figure()
+sumwave = np.zeros(len(t))
+for i,o in enumerate(om):
+  y = amp[i]*np.cos(om[i]*t+phi[i])
+  sumwave += y
+  plt.plot(t,y,label=f"cos wave {i+1}")
+plt.plot(t,sumwave,lw='3',color='k',ls='-',label='Sum',alpha=0.5)
+plt.legend()
+```
+Finally we can calculate the Fourier and compare to the numpy version.
+```python
+# pass your y array into your dft function
+Y1 = dft(sumwave)
+
+# compare the output from your function with the output from np.fft.rfft
+# plot the absolute value of the frequency spectrum for both
+# plot your results using points
+Y2 = np.fft.rfft(sumwave)
+
+p1 = np.abs(Y1)
+p2 = np.abs(Y2)
+n = len(t)
+dt = (t[1]-t[0])
+freq = np.fft.rfftfreq(n, d = dt)
+
+plt.figure()
+plt.plot(freq,p1,"s",label="dft")
+plt.plot(freq,p2,".",label="numpy")
+plt.xlabel("frequency")
+plt.ylabel("power")
+plt.legend()
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/1607e18d-3665-43cf-b993-85b27454fa45)
+
+The time it takes to run each function is considerably different however.
+
+dft:
+* CPU times: user 24.5 ms, sys: 2.43 ms, total: 26.9 ms
+Wall time: 86.2 ms
+
+numpy:
+* CPU times: user 150 µs, sys: 19 µs, total: 169 µs
+Wall time: 737 µs
+
+## Inverse Fourier
+We can check if the output of numpy's inverse Fourier transform aligns with our sumwave.
+```python
+Y = np.fft.rfft(sumwave)
+Yinv = np.fft.irfft(Y)
+
+# your plot here
+plt.figure()
+plt.plot(t,sumwave,label="sumwave")
+plt.plot(t,Yinv,"ko",label="irfft")
+plt.xlabel("time (s)")
+plt.ylabel("amplitude")
+plt.legend()
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/89323e0b-255d-4b5d-b13c-d54e58e00f32)
+
+## Filtering Audio
+First, we need to create a function with noise:
+```python
+# Your code here to construct input
+t = np.linspace(0,4,100)
+f1 = 1*np.cos(2*np.pi*t)
+f2 = 0.1*np.cos(2*np.pi*10*t)
+f3 = 0.15*np.cos(2*np.pi*15*t)
+f = f1+f2+f3
+# plot the input signal
+plt.plot(t,f)
+plt.xlabel("time (s)")
+plt.ylabel("amplitude")
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/e77d4ce1-02b2-4965-896f-e22f118ccb7a)
+
+Next, we define a function that will overwrite the noise in the function.
+```python
+def filter_noise(y,t,fmax=10):
+  # take the fft
+  Y = np.fft.rfft(y)
+  # filter noise - any frequencies above fmax
+  n = len(t)
+  dt = (t[1]-t[0])
+  freq = np.fft.rfftfreq(n, d = dt)
+  freq_n=[]
+  y_n=[]
+  t_n=[]
+  for i in range(0,len(freq)):
+    if freq[i] >= fmax/10:
+
+      Y[i]=0
+
+  # take the ifft of the filtered wave
+  yfiltered = np.fft.irfft(Y)
+  # return results
+  return yfiltered
+```
+Lastly, we apply the function and we compare our output to what we started with:
+```python
+y = filter_noise(f,t)
+plt.plot(t,f,label="input")
+plt.plot(t,y,label="cleaned")
+plt.xlabel("time (s)")
+plt.ylabel("amplitude")
+plt.legend()
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/7357f3fc-4a3b-4cde-b56d-8593d203d4bc)
+
+## Read in .wav
+To get a sense of the sounds we are working with, we import a module that'll allow these sounds to be played within colab:
+```python
+from IPython.display import Audio,display
+
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav'
+url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav'
+
+Audio(url=url)
+```
+In order to analyze these files, we need a module to read them in (they need to be downloaded and uploaded to the notebook files):
+```python
+from scipy.io import wavfile
+
+samplerate, signal = wavfile.read('violin-C4.wav')
+```
+We can plot the sound signal for all four:
+```python
+plt.figure(figsize=(8,10))
+files = ['piano-C4.wav','violin-C4.wav','trumpet-C4.wav','flute-C4.wav']
+for i in range(0,4):
+  samplerate, signal = wavfile.read(files[i])
+  plt.subplot(4,1,i+1)
+  N = len(signal)
+  T = 1/samplerate
+  t = N/samplerate # length of recording
+  t_array = np.arange(0,t,T)
+  plt.plot(t_array,signal)
+  plt.xlabel("time (sec)")
+  plt.ylabel("amplitude")
+  plt.title(files[i])
+plt.subplots_adjust(hspace=1)
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/3b861836-de17-4d4b-b3d1-82e77f5ff280)
+
+And we can generate plots for the Fourier transform of each.
+```python
+plt.figure(figsize=(8,10))
+files = ['piano-C4.wav','violin-C4.wav','trumpet-C4.wav','flute-C4.wav']
+for i in range(0,4):
+  samplerate, signal = wavfile.read(files[i])
+  plt.subplot(4,1,i+1)
+  N = len(signal)
+  T = 1/samplerate
+  t = N/samplerate # length of recording
+  t_array = np.arange(0,t,T)
+
+  dt = t_array[1] - t_array[0]
+  freq = np.fft.rfftfreq(len(t_array), d = dt)
+  Y = np.fft.rfft(signal)
+  P = np.abs(Y)
+
+  plt.plot(freq,P)
+  plt.xlabel("frequency")
+  plt.ylabel("power")
+  plt.title(files[i])
+plt.subplots_adjust(hspace=1)
+```
+Resultant plot:
+
+![image](https://github.com/user-attachments/assets/c56b77d1-1879-45fb-a8a6-0a35442063da)
+
+We can add noise to a .wav file and that noise will correspond to whatever frequency it is set to. First we read in a file, in this case: the sound of a can opening, and play it:
+```python
+!wget https://www.wavsource.com/snds_2020-10-01_3728627494378403/sfx/can_pop.wav -O can.wav
+
+samplerate,signal = wavfile.read('can.wav')
+Audio(data=signal, rate=samplerate)
+```
+Then we add the noise and play the sound again.
+```python
+Y = np.fft.rfft(signal)
+Y[6000]=1000000
+Yinv = np.fft.irfft(Y)
+Audio(data=Yinv, rate=samplerate)
+```
+Don't set the magnitude too high with high frequency if you value your ears.
