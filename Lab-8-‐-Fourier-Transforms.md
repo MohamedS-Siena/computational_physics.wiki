@@ -361,6 +361,7 @@ Resultant plot:
 ![image](https://github.com/user-attachments/assets/89323e0b-255d-4b5d-b13c-d54e58e00f32)
 
 ## Filtering Audio
+### Removing Noise
 We can filter out noise in a signal to produce one that is clearer. First, we need to create a function with noise:
 ```python
 # Your code here to construct input
@@ -479,6 +480,7 @@ Resultant plot:
 
 ![image](https://github.com/user-attachments/assets/c56b77d1-1879-45fb-a8a6-0a35442063da)
 
+### Creating Noise
 We can add noise to a .wav file and that noise will correspond to whatever frequency it is set to. First we read in a file, in this case: the sound of a can opening, and play it:
 ```python
 !wget https://www.wavsource.com/snds_2020-10-01_3728627494378403/sfx/can_pop.wav -O can.wav
