@@ -257,7 +257,7 @@ Resultant plots:
 
 ![image](https://github.com/user-attachments/assets/8d4c25e3-ca36-4014-afa7-26e605c02e9f)
 
-Both of the instruments are playing the same musical note (determined from the peak of the Fourier transforms) although they have different shapes in the graphs.
+Both of the instruments are playing the same musical note (determined from the peak of the Fourier transforms) although they have different shapes in the graphs, which corresponds to the instruments sounding different.
 
 ## Creating a Fourier Transform
 The discrete Fourier transform equation is given by:
