@@ -262,4 +262,4 @@ Both of the instruments are playing the same musical note (determined from the p
 ## Creating a Fourier Transform
 The Fourier transform equation is given by:
 
-$$\int_{t_1}^{t_2}f(t)e^{-2\pi ift}dt
+$$\int_{t_1}^{t_2}f(t)e^{-2\pi ift}dt$$
