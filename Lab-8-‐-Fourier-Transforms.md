@@ -100,4 +100,8 @@ Resultant plot:
 
 ![image](https://github.com/user-attachments/assets/fd264ad2-3f5d-4952-aaca-f92949a5f6ca)
 
+Conclusive points:
+* The significant frequencies of the Fourier correspond to the periods of the three original cosine functions.
+* The amplitudes of the Fourier is 50x to the amplitudes of the three cosine waves.
+
 ## Sunspots
