@@ -400,7 +400,7 @@ def filter_noise(y,t,fmax=10):
   # return results
   return yfiltered
 ```
-Lastly, we apply the function and we compare our output to what we started with:
+Lastly, we apply the function and we compare our output to our input:
 ```python
 y = filter_noise(f,t)
 plt.plot(t,f,label="input")
