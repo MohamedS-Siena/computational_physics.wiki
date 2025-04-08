@@ -335,15 +335,15 @@ Resultant plot:
 The time it takes to run each function is considerably different however.
 
 dft:
-* CPU times: user 24.5 ms, sys: 2.43 ms, total: 26.9 ms
+* CPU times: user 24.5 ms, sys: 2.43 ms, total: 26.9 ms,
 Wall time: 86.2 ms
 
 numpy:
-* CPU times: user 150 µs, sys: 19 µs, total: 169 µs
+* CPU times: user 150 µs, sys: 19 µs, total: 169 µs,
 Wall time: 737 µs
 
 ## Inverse Fourier
-We can check if the output of numpy's inverse Fourier transform aligns with our sumwave.
+We can check if the output of numpy's inverse Fourier transform aligns with our sumwave:
 ```python
 Y = np.fft.rfft(sumwave)
 Yinv = np.fft.irfft(Y)
@@ -361,7 +361,7 @@ Resultant plot:
 ![image](https://github.com/user-attachments/assets/89323e0b-255d-4b5d-b13c-d54e58e00f32)
 
 ## Filtering Audio
-First, we need to create a function with noise:
+We can filter out noise in a signal to produce one that is clearer. First, we need to create a function with noise:
 ```python
 # Your code here to construct input
 t = np.linspace(0,4,100)
