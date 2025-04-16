@@ -146,4 +146,4 @@ The scaling relation between resonant period and the number of stories in a buil
 
 $$T_0 = 0.1N_{stories}$$
 
-So from the 'Q6' graph, we see that the peak is at 2 which corresponds to 20 stories. So, buildings that are 20 stories resonate with the earthquake. As a preventative measure against earthquakes in the future, the city should make buildings less than 20 or greater than 30 stories --should be relatively safe.
+So from the 'Q6' graph, we see that the peak is at 2 which corresponds to 20 stories. So, buildings that are 20 stories resonate with the earthquake. As a preventative measure against earthquakes in the future, the city should make buildings less than 20 or greater than 30 stories -should be relatively safe.
